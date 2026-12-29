@@ -1,0 +1,10 @@
+{
+  "appId": "rs.klopati.aioffice",
+  "appName": "AI Kancelarija (PROJEKTI)",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

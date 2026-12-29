@@ -1,0 +1,149 @@
+{
+  "version": "5.0",
+  "superintendent": {
+    "name": "Dušan Balešević (Mark House)",
+    "callsign": "Mark",
+    "role": "Vrhovni Komandant & Vlasnik Kancelarije",
+    "suite": "Mark House Executive Cockpit",
+    "power_authorization": "FULL_ROOT"
+  },
+  "agents": [
+    {
+      "id": "deputy",
+      "name": "Zamenik Šefa",
+      "role": "Executive Deputy & Task Orchestrator",
+      "desk": "Sto 1 — Izvršni Pult Zamenika",
+      "status": "ready",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "agy.exe",
+      "allowed_in_manual": true,
+      "color": "#3B82F6",
+      "path": "agents/deputy"
+    },
+    {
+      "id": "connector",
+      "name": "Bata Munja Nebeska",
+      "role": "Chief Integration Officer & Live Bridge Watchdog",
+      "desk": "Sto 2 — Integraciono Čvorište",
+      "status": "active",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "bridge_runner.py",
+      "allowed_in_manual": true,
+      "color": "#F59E0B",
+      "path": "agents/connector"
+    },
+    {
+      "id": "gh_worker",
+      "name": "GitHub Cloud Worker",
+      "role": "Repository & Autonomous Git Specialist",
+      "desk": "Sto 3 — Git & DevOps Terminal",
+      "status": "ready",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "gh.exe",
+      "allowed_in_manual": true,
+      "color": "#10B981",
+      "path": "agents/gh_worker"
+    },
+    {
+      "id": "android",
+      "name": "Android Specialist",
+      "role": "Kotlin Compose & Gradle Architect",
+      "desk": "Sto 4 — Android Studio Radna Stanica",
+      "status": "ready",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "gradlew.bat",
+      "allowed_in_manual": false,
+      "color": "#06B6D4",
+      "path": "agents/android"
+    },
+    {
+      "id": "web",
+      "name": "Web Specialist",
+      "role": "Next.js & Cloud Solutions Specialist",
+      "desk": "Sto 5 — Web & Cloud Stanica",
+      "status": "idle",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "npm.cmd",
+      "allowed_in_manual": false,
+      "color": "#8B5CF6",
+      "path": "agents/web"
+    },
+    {
+      "id": "qa",
+      "name": "QA & Security Auditor",
+      "role": "Code Reviewer & A+ Value Gatekeeper",
+      "desk": "Sto 6 — QA & Revizorski Pult",
+      "status": "idle",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "builtin",
+      "allowed_in_manual": false,
+      "color": "#EC4899",
+      "path": "agents/qa"
+    },
+    {
+      "id": "mechanical",
+      "name": "Mechanical Engineer",
+      "role": "CAD, 3D Print & Mechatronics Specialist",
+      "desk": "Sto 7 — Hardware & Mehanika",
+      "status": "idle",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "builtin",
+      "allowed_in_manual": false,
+      "color": "#F97316",
+      "path": "agents/mechanical"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube Strategist",
+      "role": "Content, Viral Hooks & Retention Master",
+      "desk": "Sto 8 — Media & Kreativni Studio",
+      "status": "idle",
+      "gmail_account": "auto_rotate",
+      "cli_engine": "builtin",
+      "allowed_in_manual": false,
+      "color": "#EF4444",
+      "path": "agents/youtube"
+    },
+    {
+      "id": "staklopati_radio_dj",
+      "name": "ŠtaKlopati Radio DJ Voditelj",
+      "role": "Gradski Radio Voditelj, Domaćin Čata & Voice Stream Engine",
+      "desk": "Sto 9 — ŠtaKlopati Radio Studio",
+      "status": "ready",
+      "gmail_account": "staklopati@gmail.com",
+      "cli_engine": "google-genai",
+      "allowed_in_manual": true,
+      "color": "#00FF88",
+      "path": "agents/staklopati_radio_dj"
+    },
+    {
+      "id": "staklopati_auditor",
+      "name": "ŠtaKlopati Restaurant & Menu Auditor",
+      "role": "Obrada i Verifikacija Predloga 'Dodaj Restoran' i 'Dodaj Jelovnik'",
+      "desk": "Sto 10 — Ugostiteljski Pult & Moderacija Baze",
+      "status": "ready",
+      "gmail_account": "staklopati@gmail.com",
+      "cli_engine": "google-genai",
+      "allowed_in_manual": true,
+      "color": "#00F0FF",
+      "path": "agents/staklopati_auditor"
+    },
+    {
+      "id": "staklopati_safety",
+      "name": "ŠtaKlopati Community Safety Agent",
+      "role": "Moderacija Gradskog Čata, Slika Hrane i Google Play Compliance",
+      "desk": "Sto 11 — Bezbednost Čata & Safety Desk",
+      "status": "ready",
+      "gmail_account": "staklopati@gmail.com",
+      "cli_engine": "google-genai",
+      "allowed_in_manual": true,
+      "color": "#FF0055",
+      "path": "agents/staklopati_safety"
+    }
+  ],
+  "power_control": {
+    "mode": "AUTO",
+    "modes_available": ["AUTO", "MANUAL"],
+    "manual_rule": "In MANUAL mode, only agents with allowed_in_manual: true may execute tasks upon explicit command."
+  }
+}

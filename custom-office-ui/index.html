@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark House AI Office • Virtuelni Ured 3D (A1 ALFA)</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TOP HEADER / STATUS BAR WITH QUOTA GAUGE & ACCOUNT MANAGER & GUIDE -->
+  <header class="office-header">
+    <div class="header-left">
+      <span class="office-logo">🏢 Mark House AI Office · Virtuelni Ured 3D</span>
+      <span class="badge-live">● Uživo</span>
+      <button class="btn-guide-modal" onclick="openGuideModal()" title="Otvorite detaljno uputstvo za upotrebu">📖 Uputstvo za Upotrebu</button>
+    </div>
+
+    <!-- AGENT STATUS COUNTERS -->
+    <div class="status-counters">
+      <span class="counter-item working">● <span id="cntWorking">4</span> radi</span>
+      <span class="counter-item needs-you">● <span id="cntNeedsYou">1</span> treba te</span>
+      <span class="counter-item free">● <span id="cntFree">8</span> slobodan</span>
+    </div>
+
+    <!-- MULTI-ACCOUNT GOOGLE AUTH & ACCOUNT MANAGER -->
+    <div class="gcp-status">
+      <span class="gcp-account" id="activeAccLabel">👤 staklopati@gmail.com</span>
+      <button class="btn-manage-acc" onclick="openAccountModal()" title="Upravljanje Google nalozi i prijava">🔑 Nalozi & Prijava</button>
+      <button class="btn-rotate" onclick="rotateGcpAccount()" title="Rotiraj na sledeći nalog u pool-u">🔄 Rotiraj</button>
+    </div>
+  </header>
+
+  <!-- MAIN OFFICE CONTAINER -->
+  <div class="office-viewport">
+
+    <!-- ISOMETRIC CANVAS / FLOOR PLAN -->
+    <div class="office-canvas-container" id="canvasContainer">
+      <div class="isometric-office-3d" id="isometricOffice">
+
+        <!-- ZONES IN 3D -->
+        <div class="zone zone-executive">
+          <span class="zone-label">👑 UPRAVNA KANCELARIJA (GAZDA & ZAMENIK)</span>
+        </div>
+
+        <div class="zone zone-staklopati">
+          <span class="zone-label">🍔 ŠTAKLOPATI STUDIO</span>
+        </div>
+
+        <div class="zone zone-dev">
+          <span class="zone-label">💻 OPEN SPACE DEV TEAM</span>
+        </div>
+
+        <div class="zone zone-media">
+          <span class="zone-label">🎥 MEDIA & AUDIO STUDIO</span>
+        </div>
+
+        <!-- NEW ZONES -->
+        <div class="zone zone-server">
+          <span class="zone-label">🖥️ SERVER SOBA (SISTEM INŽENJER)</span>
+        </div>
+
+        <div class="zone zone-lounge">
+          <span class="zone-label">🛋️ LOUNGE ZONA (KAFA & PAUZA)</span>
+        </div>
+
+        <div class="zone zone-conference">
+          <span class="zone-label">📊 AI BOARDROOM (SOBA ZA SASTANKE)</span>
+        </div>
+
+        <!-- AGENT DESKS & AVATARS -->
+        <!-- GAZDA -->
+        <div class="agent-desk desk-3d" style="top: 70px; left: 140px;" onclick="openAgentChat('gazda')">
+          <div class="speech-bubble">Osnivač: "Mark House AI Office • Rokaj pun gas!"</div>
+          <div class="avatar-badge" style="background:#eab308;">👑 Gazda Dušan</div>
+          <div class="desk-graphic">🪑💻</div>
+          <div class="agent-status-dot status-working"></div>
+        </div>
+
+        <!-- ZAMENIK AGENT (DEPUTY AGENT / VICE PRESIDENT) -->
+        <div class="agent-desk desk-3d" style="top: 70px; left: 290px;" onclick="openAgentChat('zamenik')">
+          <div class="speech-bubble">Zamenik Agent: "Puna ovlašćenja • Upravljam timom"</div>
+          <div class="avatar-badge" style="background:#ef4444;">👑 Zamenik Agent</div>
+          <div class="desk-graphic">🪑📊</div>
+          <div class="agent-status-dot status-working"></div>
+        </div>
+
+        <!-- MOZAK (LEAD PM) -->
+        <div class="agent-desk desk-3d" style="top: 70px; left: 420px;" onclick="openAgentChat('mozak')">
+          <div class="speech-bubble">AI Director: "Atomska memorija sačuvana"</div>
+          <div class="avatar-badge" style="background:#00f0ff; color:#000;">🧠 Mozak (PM)</div>
+          <div class="desk-graphic">🪑🖥️</div>
+          <div class="agent-status-dot status-working"></div>
+        </div>
+
+        <!-- SEKRETARICA -->
+        <div class="agent-desk desk-3d" style="top: 140px; left: 280px;" onclick="openAgentChat('sekretarica')">
+          <div class="speech-bubble">Sekretarica: "AI Boardroom raspored spreman"</div>
+          <div class="avatar-badge" style="background:#ec4899;">💼 Sekretarica</div>
+          <div class="desk-graphic">🪑📑</div>
+          <div class="agent-status-dot status-free"></div>
+        </div>
+
+        <!-- RADIO DJ -->
+        <div class="agent-desk desk-3d" style="top: 260px; left: 80px;" onclick="openAgentChat('radio_dj')">
+          <div class="speech-bubble">Radio DJ: "Rođendanski pozdrav na TTS"</div>
+          <div class="avatar-badge" style="background:#00ff88; color:#000;">📻 Voice DJ</div>
+          <div class="desk-graphic">🪑🎙️</div>
+          <div class="agent-status-dot status-working"></div>
+        </div>
+
+        <!-- RESTAURANT ONBOARDING -->
+        <div class="agent-desk desk-3d" style="top: 260px; left: 220px;" onclick="openAgentChat('onboarding')">
+          <div class="speech-bubble">Auditor: "Dodaj Restoran & Jelovnik forme"</div>
+          <div class="avatar-badge" style="background:#10b981;">📜 Onboarding</div>
+          <div class="desk-graphic">🪑📜</div>
+          <div class="agent-status-dot status-needs-you"></div>
+        </div>
+
+        <!-- COMMUNITY SAFETY -->
+        <div class="agent-desk desk-3d" style="top: 260px; left: 360px;" onclick="openAgentChat('safety')">
+          <div class="speech-bubble">Safety: "Gradski čat 100% čist"</div>
+          <div class="avatar-badge" style="background:#3b82f6;">🛡️ Safety</div>
+          <div class="desk-graphic">🪑🛡️</div>
+          <div class="agent-status-dot status-free"></div>
+        </div>
+
+        <!-- ANDROID DEV -->
+        <div class="agent-desk desk-3d" style="top: 200px; left: 520px;" onclick="openAgentChat('android')">
+          <div class="speech-bubble">Android: "Android Studio MCP Konekcija Aktivna"</div>
+          <div class="avatar-badge" style="background:#22c55e;">📱 Android Dev</div>
+          <div class="desk-graphic">🪑📱</div>
+          <div class="agent-status-dot status-working"></div>
+        </div>
+
+        <!-- WEB DEV -->
+        <div class="agent-desk desk-3d" style="top: 200px; left: 660px;" onclick="openAgentChat('web')">
+          <div class="speech-bubble">Web Dev: "klopati.rs preview spreman"</div>
+          <div class="avatar-badge" style="background:#06b6d4;">🌐 Web Dev</div>
+          <div class="desk-graphic">🪑💻</div>
+          <div class="agent-status-dot status-free"></div>
+        </div>
+
+        <!-- QA REVIEWER -->
+        <div class="agent-desk desk-3d" style="top: 290px; left: 590px;" onclick="openAgentChat('qa')">
+          <div class="speech-bubble">QA: "Verifikovan AAB build v5.2"</div>
+          <div class="avatar-badge" style="background:#a855f7;">🧪 QA Reviewer</div>
+          <div class="desk-graphic">🪑🧪</div>
+          <div class="agent-status-dot status-free"></div>
+        </div>
+
+        <!-- MECHANICAL ENGINEER -->
+        <div class="agent-desk desk-3d" style="top: 290px; left: 730px;" onclick="openAgentChat('mechanical')">
+          <div class="speech-bubble">Engineer: "Ekstruder CAD 2D spreman"</div>
+          <div class="avatar-badge" style="background:#f97316;">⚙️ Mechanical</div>
+          <div class="desk-graphic">🪑📐</div>
+          <div class="agent-status-dot status-free"></div>
+        </div>
+
+        <!-- YOUTUBE STRATEGIST -->
+        <div class="agent-desk desk-3d" style="top: 380px; left: 220px;" onclick="openAgentChat('youtube')">
+          <div class="speech-bubble">YouTube: "Viralni hook za ŠtaKlopati"</div>
+          <div class="avatar-badge" style="background:#ef4444;">🎥 YouTube</div>
+          <div class="desk-graphic">🪑🎬</div>
+          <div class="agent-status-dot status-free"></div>
+        </div>
+
+        <!-- SERVER ROOM (SISTEM INŽENJER) -->
+        <div class="agent-desk desk-3d" style="top: 80px; left: 810px;" onclick="openAgentChat('sistem_inzenjer')">
+          <div class="speech-bubble">Sistem: "GCP Server Racks 100% Online"</div>
+          <div class="avatar-badge" style="background:#6366f1;">🖥️ Sistem Inženjer</div>
+          <div class="desk-graphic">🖥️🗄️</div>
+          <div class="agent-status-dot status-working"></div>
+        </div>
+
+        <!-- LOUNGE / COFFEE ZONE -->
+        <div class="furniture-item" style="top: 400px; left: 550px;">
+          <div class="lounge-graphic">🛋️ ☕ 🪴</div>
+        </div>
+
+        <!-- INVESTOR CONFERENCE ROOM -->
+        <div class="furniture-item" style="top: 400px; left: 720px;" onclick="startBoardroomMeeting()">
+          <div class="conf-graphic cursor-pointer hover:scale-105 transition-transform" title="Pokreni AI Boardroom Sastanak">📊 👔 🖥️</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SIDEBAR: INTEGRISANI GOOGLE ANTIGRAVITY & WINDOWS CLI TERMINAL I ČAT -->
+    <div class="office-sidebar">
+
+      <!-- TERMINAL PANEL -->
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <span>💻 Web Terminal (gcloud, agy, git, python)</span>
+          <div class="term-header-actions">
+            <button class="btn-git-push" onclick="gitAutoPush()" title="Automatski sačuvaj i pošalji na GitHub">💾 Git Auto-Save</button>
+            <span class="btn-clear" onclick="clearTerminal()">Očisti</span>
+          </div>
+        </div>
+        <div class="terminal-output" id="termOutput">
+          <p class="term-line sys">[MARK HOUSE AI OFFICE]: Inicijalizovan Produkcioni Workspace (v2.0 A1 ALFA).</p>
+          <p class="term-line sys">[ANTIGRAVITY CLI]: Povezan C:\Users\Dusan-B\.gemini\bin\agy.exe (v1.4.12)</p>
+          <p class="term-line sys">[MULTI-ACCOUNT]: 4 Google Naloga aktiva u pool-u.</p>
+        </div>
+        <div class="terminal-input-wrapper">
+          <span class="prompt">$</span>
+          <input type="text" id="termInput" placeholder="Kucaj komandu (npr. agy --version, gcloud auth list, git status)..." onkeydown="handleTermKey(event)">
+        </div>
+      </div>
+
+      <!-- AGENT CHAT PANEL -->
+      <div class="agent-chat-box">
+        <div class="chat-header">
+          <span id="chatAgentName">💬 Čat sa AI Director (Mozak)</span>
+          <button class="btn-boardroom" onclick="startBoardroomMeeting()">📊 AI Boardroom</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg msg-agent">
+            <strong>🧠 AI Director:</strong> Pozdrav Gazda Dušane! Svi agenti, Zamenik Agent, Android Studio i Google nalozi su spremni. Kliknite na dugme 📖 Uputstvo gore ako želite kompletne instrukcije!
+          </div>
+        </div>
+        <div class="chat-input-wrapper">
+          <input type="text" id="chatInput" placeholder="Napiši poruku agentu ili Zameniku..." onkeydown="handleChatKey(event)">
+          <button onclick="sendChatMessage()">Pošalji</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL FOR MANAGING GOOGLE ACCOUNTS (PRIJAVA / ODJAVA / ROTACIJA) -->
+  <div id="accountModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAccountModal()">✕</button>
+      <div class="modal-title">🔑 Upravljanje Google Nalozi (Prijava / Odjava)</div>
+      <p class="modal-desc">Ispod je lista registrovanih Gmail naloga koji se koriste za Gemini, GCP i Antigravity CLI. Izaberite aktivni nalog ili prijavite novi!</p>
+
+      <div class="accounts-list" id="modalAccountsList">
+        <!-- Generiše JS u realnom vremenu -->
+      </div>
+
+      <div class="add-account-form">
+        <label>Dodaj novi Gmail nalog u pool:</label>
+        <div class="form-row">
+          <input type="email" id="newAccountEmail" placeholder="novi.nalog@gmail.com">
+          <button onclick="addNewAccount()">➕ Dodaj Nalog</button>
+        </div>
+      </div>
+
+      <div class="browser-login-box">
+        <label>Pokreni novu Google Cloud prijavu u pretraživaču:</label>
+        <button class="btn-gcloud-login" onclick="triggerGcloudBrowserLogin()">🌐 Pokreni Google Cloud Login (Browser)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR DETAILED USER MANUAL (KORISNIČKO UPUTSTVO) -->
+  <div id="guideModal" class="modal-overlay hidden">
+    <div class="modal-box modal-lg">
+      <button class="modal-close" onclick="closeGuideModal()">✕</button>
+      <div class="modal-title">📖 Detaljno Korisničko Uputstvo za Upotrebu (Mark House AI Office)</div>
+
+      <div class="guide-content">
+        <h3>1. Osnovni Koncept i Rad Kancelarije</h3>
+        <p>Aplikacija radi 100% offline na tvom računaru na <code>http://localhost:8090</code>. Predstavlja vizuelni 3D izometrijski plan kancelarije gde svaki radni sto pripada specijalizovanom AI agentu.</p>
+
+        <h3>2. Kako Prijaviti / Promeniti Google Nalog</h3>
+        <p>Gore u zaglavlju kliknite na dugme <strong>🔑 Nalozi & Prijava</strong>:</p>
+        <ul>
+          <li><strong>Promena aktivnog naloga:</strong> Kliknite na bilo koji od 4 registrovana naloga u listi i on odmah postaje primarni za sve pozive.</li>
+          <li><strong>Dodavanje novog naloga:</strong> Unesite novu e-mail adresu u polje i kliknite <em>➕ Dodaj Nalog</em>.</li>
+          <li><strong>Nova Google Login Autorizacija:</strong> Kliknite <em>🌐 Pokreni Google Cloud Login</em> ako želite da prijavite potpuno novi nalog preko otvorenog pretraživača.</li>
+          <li><strong>Automatska Rotacija:</strong> Kada dnevna kvota jednog naloga dostigne limit, kliknite dugme <strong>🔄 Rotiraj</strong> ili pustite sistem da neprimetno automatski rotira nalog.</li>
+        </ul>
+
+        <h3>3. Kako Komandovati Agentima i Zameniku Agenta</h3>
+        <ul>
+          <li>Kliknite na radni sto bilo kog agenta na mapi (npr. 👑 Gazda, 🧠 Mozak, 👑 Zamenik Agent, 📻 Voice DJ).</li>
+          <li>U desnom čat panelu upišite instrukciju. Agent je preuzima, iznad glave na mapi se ispisuje oblačić sa trenutnom radnjom, a rezultat se izbacuje u čatu i upisuje u dnevnik!</li>
+          <li><strong>Zamenik Agent (Deputy Agent):</strong> Ima najviša ovlašćenja i samostalno kreira nove agente, podešava njihove dozvole i vodi projekte u tvom odsustvu!</li>
+        </ul>
+
+        <h3>4. Korišćenje Web Terminala i Git Auto-Save</h3>
+        <ul>
+          <li>U gornjem desnom panelu nalazi se živi terminal koji izvršava komande na tvom računaru.</li>
+          <li>Možeš kucati komande kao što su <code>gcloud auth list</code>, <code>agy --version</code>, <code>git status</code>, <code>python ...</code></li>
+          <li>Klikom na dugme <strong>💾 Git Auto-Save</strong> u zaglavlju terminala, sistem jednim klikom automatski sačuva sve izmene na GitHub!</li>
+        </ul>
+
+        <h3>5. AI Boardroom (Soba za Sastanke)</h3>
+        <ul>
+          <li>Klikom na dugme <strong>📊 AI Boardroom</strong> ili na veliku konferencijsku sobu u donjem desnom uglu mape, otvara se dijalog u kom unosiš temu sastanka.</li>
+          <li>Agenti u sobi debatuju, podnose izveštaje i automatski glasaju za najbolje rešenje tvoje teme!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
