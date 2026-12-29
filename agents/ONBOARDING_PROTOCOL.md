@@ -1,43 +1,32 @@
-# 📜 PROTOKOL: KREIRANJE NOVOG RADNOG MESTA I PERSONE AGENTA
+# Agent Role Onboarding & Workspace Isolation Protocol
 
-**Autoritet:** 👑 Šef Mark House (Mark)  
-**Verzija:** 4.1  
-**Svrha:** Standardizovan i autonoman proces uvođenja novih agenata u AI Kancelariju bez veštačkih ograničenja.
-
----
-
-## 🎯 1. Osnovni Principi
-1. **Maksimalna Direktnost i Sažetost:** Sva uputstva, `persona.md` i pravila moraju biti kratka, hirurški precizna i operativna (nema esejistike ili praznog hoda).
-2. **Neograničen i Adaptivan Upitnik:** Agent zadužen za kreiranje novog kolege postavlja **onoliko pitanja koliko mu je neophodno** da bi dobio sve ključne informacije (nema limita na 5 pitanja).
-3. **Automatsko Dodeljivanje Gmail Naloga:** Ako korisnik ne odabere specifičan nalog, agent automatski preuzima trenutno aktivni nalog iz Keyring rotacije u kancelariji.
-4. **Bukowski Izolacija:** Svaki novi agent dobija svoj nezavisni log bafer i procesni kontekst u `bridge/agent_logs/<agent_id>.log`.
+**Version:** 4.1  
+**Scope:** Standardized procedure for registering new specialized engineering agents inside the local-first AI Office orchestrator.
 
 ---
 
-## 📋 2. Faze Protokola
+## 1. Core Principles
 
-### Faza A: Dinamički Upitnik (Intervju)
-Agent-kreator (Zamenik ili zaduženi agent) pokreće interaktivni dijalog sa Šefom Markom ili nadređenim:
-* *Koja je osnovna svrha novog radnog mesta?*
-* *Koje alate (CLI, API, IDE) novi agent primarno koristi?*
-* *Koje su stroge zabrane i bezbednosna ograničenja?*
-* *Da li ima dozvolu za rad u MANUAL režimu Power Control Panela?*
-* *(Dodatna pitanja po proceni kreatora dok se ne razjasne svi detalji)*
+1. **Concise Role Constraints:** Every `persona.md` and role definition must specify deterministic file boundaries, verification commands, and output schemas without verbose filler.
+2. **Scoped Context Gathering:** Task creators collect exact target file paths, runtime constraints, and acceptance tests prior to dispatching execution runs.
+3. **Client-Side Credential Isolation:** New agents inherit active inference routing from `src/services/keyring.js` without writing API keys to disk.
+4. **Independent Process Buffers:** Each agent role logs output into its own isolated stream (`bridge/agent_logs/<agent_id>.log`) to prevent cross-task race conditions.
 
-### Faza B: Generisanje Suverene Strukture
-Na disku se u `agents/<novi_id>/` kreira:
+---
+
+## 2. Registration Lifecycle
+
+### Phase A: Capability Definition
+Define the role's primary toolchain (`Android/Gradle`, `Next.js/Web`, `Python CAD`, or `Security/QA`), permitted filesystem scope, and single-shot verification command.
+
+### Phase B: Directory Structure
+```text
+agents/<agent_id>/
+|-- identity.json         # UUID, role title, preferred LLM provider, manual-mode flag
+|-- persona.md            # System instructions and operational guardrails
+`-- memory/               # Untracked local working state (excluded from public git)
 ```
-agents/<novi_id>/
-├── identity.json         ← UUID, ime, uloga, CLI motor, dozvola za MANUAL mod
-├── persona.md            ← Kratka pravila, "Ko Sam Ja", "Moja Pravila"
-└── memory/
-    ├── working.json      ← Trenutni zadatak i last_thought
-    ├── decisions.json    ← Dnevnik donetih odluka sa ID-jevima
-    └── long_term.md      ← Trajne smernice i naučene lekcije
-```
 
-### Faza C: Registracija u Sistemu
-1. Novi agent se upisuje u `agents/registry.json`.
-2. Dodaje se u interfejs kancelarije (`src/agents/index.js` ili dinamički preko bridge API-ja).
-3. Otvara se njegov Bukowski terminal kanal.
-
+### Phase C: Registry Binding
+1. Register the role entry in `agents/registry.json`.
+2. Bind UI dispatch metadata in `src/agents/index.js`.
